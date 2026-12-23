@@ -95,10 +95,10 @@ function TIC()
 	print(vies, 230, 0)
 	
 	if evm <= (evm + t) / 1000 then
-		if not evm > 5 then 
-			evm = (evm + t) / 1000
-		end 
-		evm = 5
+		evm = (evm + t) / 1000
+		if evm > 5 then
+			evm = 5
+		end
 	end
 
 	print(evm, 20, 130)

@@ -13,6 +13,9 @@ ex=250					--abcisse de l'ennemi
 ey=math.random(5,120)	--ordonnée de l'ennemi
 evm=3					--vitesse de l'ennemi
 
+vies=3
+points=0
+
 function check_collision(ax,ay,aw,ah,bx,by,bw,bh)
 	if ax == mx then
 		if ax<bx+bw and ax+aw>bx and ay<by+bh and ay+ah>by then
@@ -20,6 +23,7 @@ function check_collision(ax,ay,aw,ah,bx,by,bw,bh)
 			my=-10
 			ex=250
 			ey=math.random(5,120)
+			points = points + 100
 		end
 	else
 		if ax<bx+bw and ax+aw>bx and ay<by+bh and ay+ah>by then
@@ -27,18 +31,10 @@ function check_collision(ax,ay,aw,ah,bx,by,bw,bh)
 			y=24
 			ex=250
 			ey=math.random(5,120)
+			points = 0
 		end
 	end
 end
-
-points = {}
-table.insert(points, {x = 10, y = 20})
-table.insert(points, {x = 50, y = 80})
-print(#points, points[2].x)   --> 2  50
-for i = 1, #points do
-  	print(points[i].y)          --> 20, puis 80
-end
-
 
 function TIC()
 	cls(0)
@@ -51,9 +47,8 @@ function TIC()
 	check_collision(x,y,8,8,ex,ey,8,8)
 	check_collision(mx,my,8,8,ex,ey,8,8)
 
-	circ(120, 68, 3, 12)
+	--circ(120, 68, 3, 12)
 
-	
 	spr(0,x,y,0,1,0,0,2)
 	t=t+1
 
@@ -85,4 +80,7 @@ function TIC()
 		ex = 250
 		ey = math.random(10,120)
 	end
+
+	print("Points : ")
+	print(points, 45, 0)
 end

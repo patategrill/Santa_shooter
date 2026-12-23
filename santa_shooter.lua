@@ -16,6 +16,7 @@ evm=3					--vitesse de l'ennemi
 vies=3
 points=0
 
+
 function check_collision(ax,ay,aw,ah,bx,by,bw,bh)
 	if ax == mx then
 		if ax<bx+bw and ax+aw>bx and ay<by+bh and ay+ah>by then
@@ -43,6 +44,7 @@ function check_vies()
 	end
 end
 
+
 function TIC()
 	cls(0)
 	
@@ -55,11 +57,8 @@ function TIC()
 	check_collision(mx,my,8,8,ex,ey,8,8)
 	check_vies()
 
-	--circ(120, 68, 3, 12)
-
 	spr(0,x,y,0,1,0,0,2)
-	t=t+1
-
+	
 	spr(1,mx,my,0,1,0,0,2)
 	vmx=vmx+0.5
 	mx=mx+vmx
@@ -94,4 +93,14 @@ function TIC()
 
 	print("Nb vies : ", 190, 0)
 	print(vies, 230, 0)
+	
+	if evm <= (evm + t) / 1000 then
+		if not evm > 5 then 
+			evm = (evm + t) / 1000
+		end 
+		evm = 5
+	end
+
+	print(evm, 20, 130)
+	t=t+1
 end

@@ -1,6 +1,6 @@
 -- script:  lua
 
-t=0
+t=0			--temps de jeu
 x=10		--abcisse du sprite
 y=24		--ordonnee du sprite
 mx=-10		--abcisse du missile
@@ -41,9 +41,10 @@ function check_vies()
 	if vies == 0 or vies < 0 then
 		points = 0
 		vies = 3
+		evm = 3
+		t = 0
 	end
 end
-
 
 function TIC()
 	cls(0)
@@ -101,6 +102,5 @@ function TIC()
 		end
 	end
 
-	print(evm, 20, 130)
 	t=t+1
 end

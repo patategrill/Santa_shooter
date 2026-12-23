@@ -31,8 +31,15 @@ function check_collision(ax,ay,aw,ah,bx,by,bw,bh)
 			y=24
 			ex=250
 			ey=math.random(5,120)
-			points = 0
+			vies = vies - 1
 		end
+	end
+end
+
+function check_vies()
+	if vies == 0 or vies < 0 then
+		points = 0
+		vies = 3
 	end
 end
 
@@ -46,6 +53,7 @@ function TIC()
 
 	check_collision(x,y,8,8,ex,ey,8,8)
 	check_collision(mx,my,8,8,ex,ey,8,8)
+	check_vies()
 
 	--circ(120, 68, 3, 12)
 
@@ -83,4 +91,7 @@ function TIC()
 
 	print("Points : ")
 	print(points, 45, 0)
+
+	print("Nb vies : ", 190, 0)
+	print(vies, 230, 0)
 end
